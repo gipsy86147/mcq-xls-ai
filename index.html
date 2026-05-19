@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MCQ Sheet Sense</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Static Excel Paste Parser</p>
+            <h1 id="app-title">MCQ Sheet Sense</h1>
+          </div>
+          <div class="actions">
+            <button id="sampleButton" class="ghost-button" type="button">Sample</button>
+            <button id="clearButton" class="ghost-button" type="button">Clear</button>
+            <button id="parseButton" class="primary-button" type="button">Parse</button>
+          </div>
+        </header>
+
+        <div class="input-grid">
+          <section class="paste-panel" aria-labelledby="paste-title">
+            <div class="panel-heading">
+              <div>
+                <h2 id="paste-title">Paste From Excel</h2>
+                <p>Copy rows from a sheet, then paste them here.</p>
+              </div>
+              <span id="privacyBadge" class="badge">Browser only</span>
+            </div>
+            <textarea
+              id="sheetInput"
+              spellcheck="false"
+              placeholder="Question	Option A	Option B	Option C	Option D	Correct Answer
+Which port does HTTPS use?	80	443	22	25	B"
+            ></textarea>
+            <div class="control-row">
+              <label class="toggle">
+                <input id="showAnswersToggle" type="checkbox" checked>
+                <span>Show correct answers</span>
+              </label>
+              <label class="toggle">
+                <input id="aiAssistToggle" type="checkbox">
+                <span>Use OpenAI API</span>
+              </label>
+            </div>
+          </section>
+
+          <aside class="summary-panel" aria-labelledby="summary-title">
+            <h2 id="summary-title">Overview</h2>
+            <dl class="stats">
+              <div>
+                <dt>Questions</dt>
+                <dd id="questionCount">0</dd>
+              </div>
+              <div>
+                <dt>Choices</dt>
+                <dd id="choiceCount">0</dd>
+              </div>
+              <div>
+                <dt>Warnings</dt>
+                <dd id="warningCount">0</dd>
+              </div>
+            </dl>
+            <div id="statusMessage" class="status-message">
+              Paste spreadsheet rows to begin.
+            </div>
+            <section class="api-settings" aria-labelledby="api-title">
+              <div class="settings-heading">
+                <h2 id="api-title">OpenAI</h2>
+                <span id="apiKeyState" class="key-state">No key</span>
+              </div>
+              <label class="field-label" for="apiKeyInput">API key</label>
+              <div class="key-row">
+                <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-...">
+                <button id="saveKeyButton" class="ghost-button" type="button">Save</button>
+              </div>
+              <label class="field-label" for="modelInput">Model</label>
+              <input id="modelInput" class="model-input" type="text" spellcheck="false">
+              <div class="key-actions">
+                <button id="forgetKeyButton" class="ghost-button" type="button">Forget key</button>
+              </div>
+              <p class="settings-note">Stored in this browser with localStorage. Do not use this on a shared computer.</p>
+            </section>
+            <div class="export-actions">
+              <button id="copyJsonButton" class="ghost-button" type="button" disabled>Copy JSON</button>
+              <button id="downloadHtmlButton" class="ghost-button" type="button" disabled>Download HTML</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="results-shell" aria-labelledby="results-title">
+        <div class="results-toolbar">
+          <div>
+            <p class="eyebrow">Rendered Output</p>
+            <h2 id="results-title">Questions</h2>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search questions">
+            <select id="qualityFilter" aria-label="Filter by quality">
+              <option value="all">All</option>
+              <option value="ready">Ready</option>
+              <option value="needs-review">Needs review</option>
+            </select>
+          </div>
+        </div>
+        <div id="warnings" class="warnings" hidden></div>
+        <div id="results" class="results empty-state">
+          <p>Parsed questions will appear here as clean review cards.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
